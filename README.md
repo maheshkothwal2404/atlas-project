@@ -21,15 +21,14 @@ Day 1 focuses on establishing a reproducible Python development environment and 
 ### Project Structure
 
 ```text
-Atlas Copilot/
-├──.venv
+atlas-copilot/
 ├── src/
 │   └── atlas/
+│       ├── agents/
 │       ├── api/
+│       ├── core/
 │       ├── ingestion/
 │       ├── models/
-│       ├── agents/
-│       ├── core/
 │       ├── cli.py
 │       └── __init__.py
 ├── tests/
@@ -38,7 +37,6 @@ Atlas Copilot/
 ├── uv.lock
 ├── .python-version
 ├── .gitignore
-├── requirement.txt
 └── README.md
 ```
 
@@ -54,13 +52,8 @@ Atlas Copilot/
 Clone the repository:
 
 ```bash
-git clone <repository-url>
-```
-
-Navigate to the project directory:
-
-```bash
-cd "Atlas Copilot"
+git clone https://github.com/maheshkothwal2404/atlas-copilot.git
+cd atlas-copilot
 ```
 
 Install uv if it is not already installed:
@@ -128,7 +121,6 @@ Future development will introduce:
 - Business services
 - Knowledge retrieval and citations
 - React frontend integration
-
 
 ## License
 

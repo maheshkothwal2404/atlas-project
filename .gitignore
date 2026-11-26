@@ -1,32 +1,30 @@
-# Virtual Environment
+# Virtual environments
 .venv/
 venv/
+env/
+ENV/
 
-# Python Cache
+# Python cache and build artifacts
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
 
-# Testing
+# Testing and type checking
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
-
-# Ruff
+.mypy_cache/
 .ruff_cache/
 
-# IDE
-.vscode/
-.idea/
-
-# Environment Variables
+# Environment variables and secrets
 .env
 .env.*
 
-# Build
-dist/
-build/
-*.egg-info/
-
-# OS
+# IDE and OS
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
