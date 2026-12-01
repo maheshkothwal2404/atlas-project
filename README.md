@@ -52,8 +52,8 @@ atlas-copilot/
 Clone the repository:
 
 ```bash
-git clone https://github.com/maheshkothwal2404/atlas-copilot.git
-cd atlas-copilot
+git clone https://github.com/maheshkothwal2404/atlas-project.git
+cd atlas-project
 ```
 
 Install uv if it is not already installed:

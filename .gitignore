@@ -18,6 +18,7 @@ dist/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+*.log
 
 # Environment variables and secrets
 .env
