@@ -21,7 +21,7 @@ Day 1 focuses on establishing a reproducible Python development environment and 
 ### Project Structure
 
 ```text
-atlas-copilot/
+atlas-project/
 ├── src/
 │   └── atlas/
 │       ├── agents/
