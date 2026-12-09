@@ -201,6 +201,37 @@ intentionally has no CORS middleware and no proxy. Inspect DevTools → Console
 or Network to see the request. Existing Day 8 exercises keep their own proxy
 and optional CORS setup.
 
+## Run with Docker
+
+Install and start Docker Desktop, then run these commands from the repository
+root. Docker Compose builds both images and starts the frontend, documents API,
+streaming API, and no-CORS API:
+
+```powershell
+docker compose up --build
+```
+
+Open the frontend at `http://localhost:5173`. The backend API is at
+`http://localhost:8000`, the streaming API is at `http://localhost:8001`, and
+the Day 9 direct-call API is at `http://localhost:8002`. The `data/` directory
+is mounted into the backend containers, so SQLite data persists on the host.
+The Day 9 direct-call exercise intentionally continues to demonstrate the
+browser's cross-origin restriction.
+
+Stop the containers with Ctrl+C, then remove them with:
+
+```powershell
+docker compose down
+```
+
+The backend and frontend images can also be built separately from the
+repository root:
+
+```powershell
+docker build -f backend/Dockerfile -t atlas-backend .
+docker build -f frontend/Dockerfile -t atlas-frontend ./frontend
+```
+
 ## Run Tests
 
 ```bash
