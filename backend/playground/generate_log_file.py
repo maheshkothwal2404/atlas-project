@@ -3,6 +3,8 @@ import random
 from datetime import datetime, timedelta
 from pathlib import Path
 
+DATA_DIRECTORY = Path(__file__).resolve().parents[2] / "data"
+
 
 def make_support_log(path: Path, n: int = 50_000, seed: int = 7) -> Path:
     rng = random.Random(seed)
@@ -71,8 +73,8 @@ def main() -> None:
         "path",
         nargs="?",
         type=Path,
-        default=Path("support.log"),
-        help="output file (default: support.log in the current directory)",
+        default=DATA_DIRECTORY / "support.log",
+        help="output file (default: data/support.log)",
     )
     parser.add_argument(
         "--lines", type=int, default=50_000, help="number of log entries to generate"

@@ -1,0 +1,260 @@
+.day9-api-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(224, 231, 255, .7), transparent 43%),
+    #f6f7fb;
+  color: #202b43;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+.day9-api-page *,
+.day9-api-page *::before,
+.day9-api-page *::after {
+  box-sizing: border-box;
+}
+
+.day9-api-page button {
+  font: inherit;
+}
+
+.day9-api-topbar {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px max(22px, calc((100% - 900px) / 2));
+  border-bottom: 1px solid #e8ebf2;
+  background: rgba(255, 255, 255, .88);
+}
+
+.day9-api-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #202b43;
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.day9-api-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: #5267d8;
+  color: #fff;
+  font-weight: 800;
+}
+
+.day9-api-back {
+  color: #748098;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.day9-api-content {
+  width: min(100% - 36px, 760px);
+  margin: 0 auto;
+  padding: 46px 0;
+}
+
+.day9-api-eyebrow {
+  margin: 0 0 10px;
+  color: #5b70d6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.day9-api-content h1 {
+  margin: 0;
+  color: #202b43;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(32px, 5vw, 42px);
+  letter-spacing: -.05em;
+}
+
+.day9-api-lead {
+  max-width: 580px;
+  margin: 12px 0 24px;
+  color: #748098;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.day9-api-card {
+  padding: 20px;
+  border: 1px solid #e4e8f0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 14px 42px rgba(34, 49, 91, .065), 0 2px 6px rgba(34, 49, 91, .025);
+}
+
+.day9-api-request {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid #e7eaf2;
+  border-radius: 8px;
+  background: #fafbfe;
+}
+
+.day9-api-method {
+  color: #35825f;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.day9-api-request code {
+  overflow-wrap: anywhere;
+  color: #48556d;
+  font-size: 12px;
+}
+
+.day9-api-call-button {
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #4f64d0;
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.day9-api-call-button:hover:not(:disabled) {
+  background: #4055c1;
+}
+
+.day9-api-call-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.day9-api-response {
+  min-height: 88px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eceef3;
+  color: #77839a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.day9-api-response > p {
+  margin: 0;
+}
+
+.day9-api-error {
+  padding: 12px;
+  border: 1px solid #f0dddd;
+  border-radius: 8px;
+  background: #fffafa;
+}
+
+.day9-api-error strong {
+  color: #a34046;
+}
+
+.day9-api-error p {
+  margin: 5px 0;
+  color: #8e5256;
+}
+
+.day9-api-error span {
+  color: #9a7e81;
+  font-size: 11px;
+}
+
+.day9-api-success {
+  color: #35825f;
+  font-weight: 700;
+}
+
+.day9-api-documents {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day9-api-documents li {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+}
+
+.day9-api-documents code {
+  flex: 0 0 130px;
+  color: #4f64d0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.day9-api-documents li > span {
+  display: grid;
+  gap: 4px;
+}
+
+.day9-api-documents strong {
+  color: #48556d;
+  font-size: 12px;
+}
+
+.day9-api-documents small {
+  color: #8892a6;
+  font-size: 11px;
+}
+
+.day9-api-note {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid #e4e8f0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .72);
+  color: #77839a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.day9-api-note strong {
+  color: #445169;
+}
+
+.day9-api-page a:focus-visible,
+.day9-api-page button:focus-visible {
+  outline: 3px solid #bdc8f3;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .day9-api-topbar {
+    padding: 10px 16px;
+  }
+
+  .day9-api-content {
+    width: calc(100% - 24px);
+    padding-top: 30px;
+  }
+
+  .day9-api-card {
+    padding: 15px;
+  }
+
+  .day9-api-documents li {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

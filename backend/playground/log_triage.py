@@ -3,6 +3,8 @@ from collections import Counter
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 
+DATA_DIRECTORY = Path(__file__).resolve().parents[2] / "data"
+
 
 def read_lines(path: Path) -> Iterator[str]:
     """Yield lines lazily, without trailing newlines."""
@@ -55,8 +57,8 @@ def main(argv: list[str] | None = None) -> None:
         "path",
         nargs="?",
         type=Path,
-        default=Path("support.log"),
-        help="log file to analyze (default: support.log in the current directory)",
+        default=DATA_DIRECTORY / "support.log",
+        help="log file to analyze (default: data/support.log)",
     )
     p.add_argument("--top", type=int, default=10)
     args = p.parse_args(argv)

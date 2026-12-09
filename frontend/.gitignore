@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Test and tool caches
+coverage/
+.vite/
+.cache/
+.eslintcache
+.stylelintcache
+
+# Local environment files (the root .gitignore also protects these)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Package manager and debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db

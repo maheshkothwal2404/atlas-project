@@ -1,17 +1,17 @@
-# Virtual environments
+# Backend (Python) virtual environments
 .venv/
 venv/
 env/
 ENV/
 
-# Python cache and build artifacts
+# Backend Python cache and build artifacts
 __pycache__/
 *.py[cod]
 *.egg-info/
 build/
 dist/
 
-# Testing and type checking
+# Backend testing and type checking
 .pytest_cache/
 .tox/
 .coverage
@@ -22,6 +22,9 @@ htmlcov/
 
 # Generated logs
 *.log
+
+# Local Atlas document database
+/data/*.sqlite3*
 
 # Environment variables and secrets
 .env
