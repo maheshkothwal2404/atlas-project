@@ -1,0 +1,803 @@
+.cors-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(224, 231, 255, .7), transparent 43%),
+    #f6f7fb;
+  color: #202b43;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+.cors-page *,
+.cors-page *::before,
+.cors-page *::after {
+  box-sizing: border-box;
+}
+
+.cors-page button,
+.cors-page input {
+  font: inherit;
+}
+
+.cors-topbar {
+  display: flex;
+  height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(22px, calc((100% - 990px) / 2));
+  border-bottom: 1px solid #e8ebf2;
+  background: rgba(255, 255, 255, .85);
+}
+
+.cors-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #202b43;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.cors-brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #4e63d2;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cors-back-link {
+  color: #748098;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.cors-back-link:hover {
+  color: #4359c5;
+}
+
+.cors-content {
+  width: min(100% - 36px, 760px);
+  margin: 0 auto;
+  padding: 39px 0 24px;
+}
+
+.cors-intro {
+  margin-bottom: 23px;
+  text-align: center;
+}
+
+.cors-eyebrow {
+  margin: 0 0 11px;
+  color: #5b70d6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.cors-intro h1 {
+  margin: 0;
+  color: #202b43;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(32px, 6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+
+.cors-intro h1 span {
+  color: #75819d;
+}
+
+.cors-lede {
+  max-width: 470px;
+  margin: 12px auto 0;
+  color: #748098;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.cors-try2-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #5368c9;
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cors-try2-link:hover {
+  color: #394fb8;
+}
+
+.cors-demo-card {
+  padding: 21px;
+  border: 1px solid #e4e8f0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 14px 42px rgba(34, 49, 91, .065), 0 2px 6px rgba(34, 49, 91, .025);
+}
+
+.cors-demo-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.cors-api-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: #eef1ff;
+  color: #4f64d0;
+}
+
+.cors-api-icon svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cors-demo-heading h2 {
+  margin: 0;
+  color: #29364f;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.cors-demo-heading p {
+  margin: 4px 0 0;
+  color: #8a94a8;
+  font-size: 10px;
+}
+
+.cors-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 8px;
+  border: 1px solid #e7eaf1;
+  border-radius: 6px;
+  color: #78839a;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.cors-live-badge span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #42a776;
+}
+
+.cors-mode-label {
+  margin: 21px 0 8px;
+  color: #929bad;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.cors-mode-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cors-mode-button {
+  display: flex;
+  min-width: 0;
+  min-height: 60px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border: 1px solid #e7eaf1;
+  border-radius: 9px;
+  background: #fff;
+  color: #58647c;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .16s, background .16s, box-shadow .16s;
+}
+
+.cors-mode-button:hover {
+  border-color: #c8d0f0;
+}
+
+.cors-mode-button.selected {
+  border-color: #bdc8f3;
+  background: #f7f8ff;
+  box-shadow: 0 0 0 2px rgba(79, 100, 208, .055);
+}
+
+.cors-mode-number {
+  color: #9aa5c9;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.cors-mode-button strong,
+.cors-mode-button small {
+  display: block;
+}
+
+.cors-mode-button strong {
+  margin-bottom: 4px;
+  color: #3c4963;
+  font-size: 10px;
+}
+
+.cors-mode-button small {
+  color: #8993a6;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.cors-mode-button code {
+  margin-left: auto;
+  padding: 4px 5px;
+  border: 1px solid #eceef3;
+  border-radius: 5px;
+  background: white;
+  color: #7180bd;
+  font-size: 8px;
+}
+
+.cors-request-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.cors-primary-button,
+.cors-search-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+  transition: background .16s, opacity .16s;
+}
+
+.cors-primary-button {
+  flex: 0 0 auto;
+  background: #4f64d0;
+  color: #fff;
+}
+
+.cors-primary-button:hover:not(:disabled) {
+  background: #4055c1;
+}
+
+.cors-search-control {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 6px;
+}
+
+.cors-search-control input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid #e3e7ef;
+  border-radius: 7px;
+  outline: 0;
+  color: #37445d;
+  font-size: 9px;
+}
+
+.cors-search-control input:focus {
+  border-color: #9ca9e9;
+  box-shadow: 0 0 0 3px #4f64d014;
+}
+
+.cors-search-control input::placeholder {
+  color: #a4acbb;
+}
+
+.cors-search-button {
+  flex: 0 0 auto;
+  border: 1px solid #dfe4f1;
+  background: #f8f9fd;
+  color: #5666b4;
+}
+
+.cors-search-button:hover:not(:disabled) {
+  background: #eff1fb;
+}
+
+.cors-primary-button:disabled,
+.cors-search-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.cors-primary-button:focus-visible,
+.cors-search-button:focus-visible,
+.cors-mode-button:focus-visible {
+  outline: 3px solid #bdc8f3;
+  outline-offset: 2px;
+}
+
+.cors-spinner {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: cors-spin .7s linear infinite;
+}
+
+.cors-spinner-large {
+  width: 17px;
+  height: 17px;
+  color: #5368d2;
+}
+
+.cors-result {
+  min-height: 82px;
+  margin-top: 13px;
+  border: 1px solid #eceef3;
+  border-radius: 9px;
+  background: #fafbfc;
+}
+
+.cors-empty {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+.cors-empty-mark,
+.cors-success-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.cors-empty-mark {
+  background: #eef1fb;
+  color: #6879ca;
+  font-size: 16px;
+}
+
+.cors-empty strong,
+.cors-empty small {
+  display: block;
+}
+
+.cors-empty strong {
+  margin-bottom: 4px;
+  color: #47536b;
+  font-size: 10px;
+}
+
+.cors-empty small {
+  color: #8a94a8;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.cors-result-loading {
+  border-color: #e2e7fb;
+  background: #fafbff;
+}
+
+.cors-result-error {
+  border-color: #f0dddd;
+  background: #fffafa;
+}
+
+.cors-error-content {
+  padding: 13px 14px;
+}
+
+.cors-error-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a34046;
+  font-size: 10px;
+}
+
+.cors-error-icon {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fae9e9;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cors-error-content p {
+  margin: 7px 0;
+  color: #76585c;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.cors-error-content > small {
+  display: block;
+  color: #9b777b;
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.cors-error-content > small strong {
+  color: #8f555a;
+}
+
+.cors-result-success {
+  border-color: #e1ece5;
+  background: #fff;
+}
+
+.cors-success-summary {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.cors-success-icon {
+  width: 25px;
+  height: 25px;
+  background: #e9f5ed;
+  color: #34845b;
+  font-size: 12px;
+}
+
+.cors-success-summary strong,
+.cors-success-summary small {
+  display: block;
+}
+
+.cors-success-summary strong {
+  margin-bottom: 3px;
+  color: #397251;
+  font-size: 9px;
+}
+
+.cors-success-summary small {
+  color: #8a9b91;
+  font-size: 8px;
+  overflow-wrap: anywhere;
+}
+
+.cors-http-status {
+  margin-left: auto;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #eff8f2;
+  color: #49815f;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.cors-documents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cors-documents li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+}
+
+.cors-documents li + li {
+  border-top: 1px solid #f0f2f4;
+}
+
+.cors-doc-file {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 7px;
+  background: #f0f2fc;
+  color: #6476ca;
+}
+
+.cors-doc-file svg {
+  width: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cors-doc-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.cors-doc-copy strong,
+.cors-doc-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cors-doc-copy strong {
+  margin-bottom: 4px;
+  color: #445169;
+  font-size: 9px;
+}
+
+.cors-doc-copy small {
+  color: #8a94a6;
+  font-size: 8px;
+}
+
+.cors-doc-category {
+  flex: 0 0 auto;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #f5f6f9;
+  color: #838ca0;
+  font-size: 7px;
+}
+
+.cors-no-results {
+  margin: 0;
+  padding: 14px;
+  color: #8791a3;
+  font-size: 9px;
+}
+
+.cors-network-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  color: #8c96a8;
+  font-size: 8px;
+}
+
+.cors-network-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #7190d9;
+}
+
+.cors-network-note code {
+  padding: 2px 4px;
+  border: 1px solid #e8eaf0;
+  border-radius: 4px;
+  background: #fff;
+  color: #6674b8;
+  font-size: 8px;
+}
+
+.cors-preflight-note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.cors-fix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: 13px;
+}
+
+.cors-fix-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e5e8f0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .88);
+}
+
+.cors-fix-number {
+  margin-bottom: 7px;
+  color: #7180c9;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.cors-fix-card h2 {
+  margin: 0;
+  color: #35425b;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.cors-fix-card > p {
+  min-height: 39px;
+  margin: 6px 0 9px;
+  color: #7d879a;
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.cors-fix-card > p code,
+.cors-fix-footnote code {
+  color: #5f70c2;
+  font-size: inherit;
+}
+
+.cors-fix-card pre {
+  min-height: 97px;
+  margin: 0;
+  overflow-x: auto;
+  padding: 9px;
+  border: 1px solid #e9ebf2;
+  border-radius: 7px;
+  background: #f8f9fc;
+  color: #53617b;
+  font-size: 8px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.cors-fix-card pre code {
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.cors-fix-footnote {
+  display: block;
+  margin-top: 7px;
+  color: #939cad;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.cors-steps {
+  margin-top: 16px;
+  padding: 14px 15px 4px;
+  border: 1px solid #e5e8f0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.cors-steps-heading {
+  color: #929bad;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.cors-steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cors-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.cors-steps li > span {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 6px;
+  background: #eef1fc;
+  color: #6475c7;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.cors-steps p {
+  margin: 2px 0 0;
+}
+
+.cors-steps strong,
+.cors-steps small {
+  display: block;
+}
+
+.cors-steps strong {
+  margin-bottom: 4px;
+  color: #526078;
+  font-size: 8px;
+}
+
+.cors-steps small {
+  color: #8c96a8;
+  font-size: 7px;
+  line-height: 1.5;
+}
+
+.cors-footer {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 17px 0 0;
+  color: #9ca4b3;
+  font-size: 8px;
+}
+
+.cors-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes cors-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 620px) {
+  .cors-topbar { height: 58px; padding: 0 15px; }
+  .cors-content { width: calc(100% - 24px); padding-top: 29px; }
+  .cors-demo-card { padding: 15px; }
+  .cors-mode-picker,
+  .cors-fix-grid { grid-template-columns: 1fr; }
+  .cors-mode-button { min-height: 55px; }
+  .cors-request-actions { align-items: stretch; flex-direction: column; }
+  .cors-primary-button { min-height: 37px; }
+  .cors-search-control { width: 100%; }
+  .cors-fix-card > p { min-height: 0; }
+  .cors-fix-card pre { min-height: 0; }
+  .cors-steps ol { grid-template-columns: 1fr; gap: 11px; }
+  .cors-steps { padding-bottom: 13px; }
+  .cors-steps small { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cors-page *,
+  .cors-page *::before,
+  .cors-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

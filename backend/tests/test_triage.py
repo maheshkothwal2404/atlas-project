@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from atlas.log_triage import format_report, parse, top_codes, triage
+from backend.playground.log_triage import format_report, parse, top_codes, triage
 
 
 @pytest.fixture
