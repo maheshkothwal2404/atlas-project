@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import os
 from collections.abc import AsyncIterator
 from urllib.error import URLError
 from urllib.request import Request as URLRequest
@@ -21,7 +22,7 @@ ANSWER = (
     "headers are already sent early for users safely and cleanly."
 )
 WORDS = ANSWER.split()
-DOCUMENTS_API_URL = "http://127.0.0.1:8000"
+DOCUMENTS_API_URL = os.getenv("DOCUMENTS_API_URL", "http://127.0.0.1:8000")
 
 app = FastAPI(title="Atlas SSE Stream Demo", version="0.1.0")
 

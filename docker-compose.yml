@@ -1,0 +1,80 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command:
+      - uv
+      - run
+      - --no-sync
+      - uvicorn
+      - backend.playground.documents_api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    environment:
+      ATLAS_DOCUMENTS_DB: /app/data/atlas_documents.sqlite3
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+
+  stream-demo:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command:
+      - uv
+      - run
+      - --no-sync
+      - uvicorn
+      - backend.playground.stream_demo:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8001"
+    environment:
+      DOCUMENTS_API_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "8001:8001"
+
+  no-cors-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command:
+      - uv
+      - run
+      - --no-sync
+      - uvicorn
+      - backend.playground.documents_api:no_cors_app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8002"
+    environment:
+      ATLAS_DOCUMENTS_DB: /app/data/atlas_documents.sqlite3
+    depends_on:
+      - backend
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      ATLAS_API_PROXY_TARGET: http://backend:8000
+      ATLAS_STREAM_PROXY_TARGET: http://stream-demo:8001
+      VITE_API_URL: /api
+    depends_on:
+      - backend
+      - stream-demo
+      - no-cors-api
+    ports:
+      - "5173:5173"
