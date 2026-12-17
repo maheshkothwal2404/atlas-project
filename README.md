@@ -265,6 +265,54 @@ uv run python backend/playground/show_api_usage.py
 The Day 8 streaming chatbot currently searches the local document database and
 does not make an LLM API call, so its activity does not appear in this table.
 
+## Day 11: RAG Exercises
+
+Install the local embedding model dependency, then run Try it 1:
+
+```powershell
+uv sync --group rag
+uv run --group rag python backend/playground/day11_embed_compare.py
+```
+
+On its first run, `all-MiniLM-L6-v2` downloads its model files. The script
+embeds the ten sample ticket titles, prints each title's nearest neighbour,
+compares normalized cosine similarities with unnormalized dot products, and
+checks the example negation pair. It saves both embedding sets and their title
+and model metadata to `data/day11_title_embeddings.pkl`. To choose another
+output path, pass `--output path/to/embeddings.pkl`.
+
+### Try it 3: Store and filter
+
+Run the Chroma exercise with the same optional RAG dependencies:
+
+```powershell
+uv sync --group rag
+uv run --group rag python backend/playground/day11_store_filter.py
+```
+
+The script builds heading-prefixed chunks, stores them in persistent cosine
+and default-L2 Chroma collections under `data/day11_chroma`, and compares
+results with and without a `team=hardware` filter. It reuses the collections
+and upserts the sample chunks when run again.
+
+### Try it 4: Answer with citations
+
+Run the retrieval, Jinja prompt, structured answer, and citation validation
+exercise:
+
+```powershell
+uv sync --group rag
+uv run --group rag python backend/playground/day11_answer_citations.py
+```
+
+The script asks about home VPN drops, an expired password reset link, and an
+off-topic Mars question. It reads `ATLAS_LLM_API_KEY` from the ignored
+`backend/.env` file or prompts for it without echoing the key. Model calls may
+incur charges and are recorded in `data/api_usage.sqlite3`. Answers with no
+citation or an invalid source number are replaced by the not-found message.
+Citation-number validation confirms that a source exists; it does not prove
+the source supports the claim.
+
 ## Ask a Model and Measure Usage
 
 Run the interactive script to enter a question and receive a model answer with character lengths and API-reported input/output token usage:
