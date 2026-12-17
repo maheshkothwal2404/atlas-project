@@ -1,0 +1,11 @@
+Answer the question using only the sources below.
+Cite every factual claim with its source number, like [2].
+If the sources do not contain the answer, set found to false and say:
+"I can't find this in the knowledge base."
+
+{% for hit in hits %}
+<source id="{{ loop.index }}" title="{{ hit.title }}">
+{{ hit.text }}
+</source>
+{% endfor %}
+<question>{{ question }}</question>

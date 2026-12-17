@@ -25,6 +25,8 @@ htmlcov/
 
 # Local Atlas document database
 /data/*.sqlite3*
+/data/day11_title_embeddings.pkl
+/data/day11_chroma/
 
 # Environment variables and secrets
 .env
